@@ -137,11 +137,11 @@ export default defineConfig(({ command }) => ({
       },
       includeAssets: [],
       manifest: {
-        name: 'LibreChat',
-        short_name: 'LibreChat',
+        name: 'BaneyGPT',
+        short_name: 'BaneyGPT',
         display: 'standalone',
-        background_color: '#000000',
-        theme_color: '#009688',
+        background_color: '#050816',
+        theme_color: '#050816',
         icons: [
           {
             src: 'assets/favicon-32x32.png',

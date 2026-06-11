@@ -94,32 +94,32 @@ cache: true
 
 # Custom interface configuration
 interface:
-  customWelcome: 'Welcome to LibreChat! Enjoy your experience.'
+  customWelcome: 'Welcome to BaneyGPT — your private AI assistant for Baneynet.'
   # Enable/disable file search as a chatarea selection (default: true)
   # Note: This setting does not disable the Agents File Search Capability.
   # To disable the Agents Capability, see the Agents Endpoint configuration instead.
   fileSearch: true
   # Privacy policy settings
   privacyPolicy:
-    externalUrl: 'https://librechat.ai/privacy-policy'
+    externalUrl: 'https://chat.apps.baneynet.net/privacy'
     openNewTab: true
 
   # Terms of service
   termsOfService:
-    externalUrl: 'https://librechat.ai/tos'
+    externalUrl: 'https://chat.apps.baneynet.net/tos'
     openNewTab: true
     modalAcceptance: true
-    modalTitle: 'Terms of Service for LibreChat'
+    modalTitle: 'Terms of Use for BaneyGPT'
     modalContent: |
-      # Terms and Conditions for LibreChat
+      # Terms of Use for BaneyGPT
 
-      *Effective Date: February 18, 2024*
+      *Effective Date: June 11, 2026*
 
-      Welcome to LibreChat, the informational website for the open-source AI chat platform, available at https://librechat.ai. These Terms of Service ("Terms") govern your use of our website and the services we offer. By accessing or using the Website, you agree to be bound by these Terms and our Privacy Policy, accessible at https://librechat.ai//privacy.
+      Welcome to BaneyGPT, the private AI assistant for Baneynet, available at https://chat.apps.baneynet.net. These Terms of Use ("Terms") govern your access to and use of the service. By accessing or using BaneyGPT, you agree to be bound by these Terms and our Privacy Policy.
 
-      ## 1. Ownership
+      ## 1. Authorized Use
 
-      Upon purchasing a package from LibreChat, you are granted the right to download and use the code for accessing an admin panel for LibreChat. While you own the downloaded code, you are expressly prohibited from reselling, redistributing, or otherwise transferring the code to third parties without explicit permission from LibreChat.
+      BaneyGPT is provided for authorized Baneynet users only. Access is gated by Baneynet single sign-on. You agree to use the service in accordance with Baneynet policies and not to share access credentials or transmit unlawful, harmful, or confidential content in violation of those policies.
 
       ## 2. User Data
 
@@ -143,7 +143,7 @@ interface:
 
       ## 7. Contact Information
 
-      If you have any questions about these Terms, please contact us at contact@librechat.ai.
+      If you have any questions about these Terms, please contact your Baneynet administrator.
 
       By using the Website, you acknowledge that you have read these Terms of Service and agree to be bound by them.
 

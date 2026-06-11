@@ -1,0 +1,80 @@
+name: BaneyGPT Image (GHCR)
+
+# Builds the rebranded BaneyGPT container image (branding is baked into the
+# client bundle at build time) and pushes it to GitHub Container Registry.
+# Image: ghcr.io/<owner>/baneygpt  (owner is lowercased for GHCR, e.g. joshbaneycs)
+#
+# Triggers:
+#   - push of a v* tag  -> ghcr.io/<owner>/baneygpt:<tag> + :latest
+#   - push to main      -> ghcr.io/<owner>/baneygpt:<short-sha> + :latest
+#   - manual dispatch    -> same as the ref it runs on
+#
+# Upstream LibreChat workflows are left untouched; this is an additive, lean
+# single-target build (no Docker Hub, amd64 only for the homelab cluster).
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute image tags and build metadata
+        id: meta
+        run: |
+          set -euo pipefail
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"   # GHCR requires a lowercase owner
+          IMAGE="ghcr.io/${OWNER}/baneygpt"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAGS="${IMAGE}:${GITHUB_REF_NAME},${IMAGE}:latest"
+          else
+            TAGS="${IMAGE}:$(git rev-parse --short HEAD),${IMAGE}:latest"
+          fi
+          printf 'tags=%s\n' "$TAGS" >> "$GITHUB_OUTPUT"
+          printf 'BUILD_COMMIT=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          printf 'BUILD_BRANCH=%s\n' "${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          printf 'BUILD_DATE=%s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_ENV"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The Dockerfile bind-mounts /app/.env at runtime; the build only needs a
+      # placeholder file to exist (no real secrets are baked into the image).
+      - name: Prepare environment
+        run: cp .env.example .env
+
+      - name: Build and push BaneyGPT image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          platforms: linux/amd64
+          target: node
+          build-args: |
+            BUILD_COMMIT=${{ env.BUILD_COMMIT }}
+            BUILD_BRANCH=${{ env.BUILD_BRANCH }}
+            BUILD_DATE=${{ env.BUILD_DATE }}

@@ -35,9 +35,9 @@ function Footer({ className, startupConfig }: FooterProps) {
   const mainContentParts = (
     typeof config?.customFooter === 'string'
       ? config.customFooter
-      : '[LibreChat ' +
+      : '[BaneyGPT ' +
         Constants.VERSION +
-        '](https://librechat.ai) - ' +
+        '](https://chat.apps.baneynet.net) - ' +
         localize('com_ui_latest_footer')
   ).split('|');
 
